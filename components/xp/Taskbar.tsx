@@ -399,7 +399,7 @@ function VolumePanel({ onClose }: { onClose: () => void }) {
 
 /* ─── Display properties ─────────────────────────────────────── */
 const WALLPAPERS = [
-  { id: "hills", label: "Pradera (predeterminado)", preview: "linear-gradient(180deg,#1f6ae0 0 50%,#5fbf3a 50% 100%)" },
+  { id: "hills", label: "Pradera (predeterminado)", preview: "center / cover url(/wallpaper/bliss-small.webp)" },
   { id: "bridge", label: "Puente Colgante (Santa Fe)", preview: "linear-gradient(180deg,#2a6ee0 0 45%,#f3d7a6 58%,#1d4ea8 62% 100%)" },
 ] as const;
 type WallpaperId = (typeof WALLPAPERS)[number]["id"];

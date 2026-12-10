@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import BrandMark from "./BrandMark";
 import { PROFILE } from "@/content/profile";
 import { onCommand, sendCommand } from "@/lib/shell";
-import { play } from "@/lib/sound";
+import { play, preloadSounds } from "@/lib/sound";
 
 export const LOGIN_KEY = "pronoxp:logged-in";
 
@@ -80,6 +80,15 @@ export default function LoginScreen() {
 
   useEffect(() => {
     if (phase === "login") requestAnimationFrame(() => userBtn.current?.focus());
+    if (phase !== "login" && phase !== "boot") return;
+    // Warm up audio on the first gesture so the startup sound is instant.
+    const warm = () => preloadSounds();
+    window.addEventListener("pointerdown", warm, { once: true });
+    window.addEventListener("keydown", warm, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", warm);
+      window.removeEventListener("keydown", warm);
+    };
   }, [phase]);
 
   if (phase === "done") return null;

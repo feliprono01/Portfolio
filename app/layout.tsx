@@ -56,9 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <Wallpaper />
         <div className="desktop">
-          <div className="fixed left-5 top-5 hidden lg:block">
-            <DesktopIcons layout="column" />
-          </div>
+          <DesktopIcons layout="column" />
           <div className="lg:pl-[112px]">{children}</div>
         </div>
         <Taskbar />

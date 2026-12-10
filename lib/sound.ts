@@ -168,15 +168,56 @@ const recipes: Record<SoundName, (c: AudioContext, t: number) => void> = {
   },
 };
 
+/*
+ * Optional recorded sounds: drop a file at public/sounds/<name>.mp3 (or .wav),
+ * e.g. public/sounds/startup.mp3, and it is played instead of the synthesised
+ * version. Missing files fall back silently to the synth.
+ */
+const samples = new Map<SoundName, Promise<AudioBuffer | null>>();
+
+function loadSample(c: AudioContext, name: SoundName): Promise<AudioBuffer | null> {
+  let p = samples.get(name);
+  if (!p) {
+    p = (async () => {
+      for (const ext of ["mp3", "wav"]) {
+        try {
+          const res = await fetch(`/sounds/${name}.${ext}`);
+          if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("audio")) continue;
+          return await c.decodeAudioData(await res.arrayBuffer());
+        } catch {}
+      }
+      return null;
+    })();
+    samples.set(name, p);
+  }
+  return p;
+}
+
+function playBuffer(c: AudioContext, buf: AudioBuffer) {
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.connect(master!);
+  src.start();
+}
+
 export function play(name: SoundName) {
   if (muted || volume === 0) return;
   try {
     const c = ensure();
-    if (!c || c.state !== "running") {
-      // First call may still be resuming; try once more shortly.
-      c?.resume().then(() => recipes[name](c, c.currentTime + 0.02)).catch(() => {});
-      return;
-    }
-    recipes[name](c, c.currentTime + 0.01);
+    if (!c) return;
+    const run = () =>
+      loadSample(c, name).then((buf) => {
+        if (buf) playBuffer(c, buf);
+        else recipes[name](c, c.currentTime + 0.02);
+      });
+    if (c.state !== "running") c.resume().then(run).catch(() => {});
+    else run();
   } catch {}
+}
+
+/** Fetch recorded sounds ahead of time (call from a user gesture). */
+export function preloadSounds() {
+  const c = ensure();
+  if (!c) return;
+  (["startup", "logoff", "shutdown", "ding", "notify"] as SoundName[]).forEach((n) => loadSample(c, n));
 }

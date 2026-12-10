@@ -48,7 +48,7 @@ export function useWin(key: string): WinState {
   );
 }
 
-export type ShellCommand = "logoff" | "restart" | "shutdown" | "display" | "welcome-tips";
+export type ShellCommand = "logoff" | "restart" | "shutdown" | "display" | "welcome-tips" | "arrange-icons";
 
 export function sendCommand(cmd: ShellCommand) {
   window.dispatchEvent(new CustomEvent<ShellCommand>("pronoxp:command", { detail: cmd }));

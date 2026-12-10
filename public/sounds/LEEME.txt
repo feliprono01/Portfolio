@@ -1,0 +1,13 @@
+Sonidos opcionales del escritorio.
+
+Poné acá un archivo con alguno de estos nombres (.mp3 o .wav) y se va a
+reproducir en lugar del sonido sintetizado:
+
+  startup   -> al iniciar sesión
+  logoff    -> al cerrar sesión
+  shutdown  -> al apagar / reiniciar
+  ding      -> diálogos
+  notify    -> globo de notificación
+  click, minimize, restore
+
+Ejemplo: public/sounds/startup.mp3

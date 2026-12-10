@@ -1363,3 +1363,42 @@ html[data-welcome="closed"] [data-win="welcome"] {
   accent-color: #316ac5;
   cursor: pointer;
 }
+
+/* Photo wallpaper (default) */
+.wallpaper--photo {
+  background: #3a8a22 url("/wallpaper/bliss.jpg") center 62% / cover no-repeat;
+  background-image: image-set(url("/wallpaper/bliss.webp") type("image/webp"), url("/wallpaper/bliss.jpg") type("image/jpeg"));
+}
+@media (max-width: 767px) {
+  .wallpaper--photo {
+    background-image: url("/wallpaper/bliss-small.webp");
+    background-position: 30% 62%;
+  }
+}
+
+/* Free-form desktop icons (lg+) */
+.desk-layer {
+  position: fixed;
+  inset: 0 0 var(--taskbar-h) 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.desk-slot {
+  position: absolute;
+  width: 92px;
+  pointer-events: auto;
+}
+.desk-slot.is-dragging {
+  z-index: 2;
+  opacity: 0.7;
+}
+.desk-layer .desk-icon {
+  -webkit-user-drag: none;
+}
+.desk-band {
+  position: fixed;
+  border: 1px solid #3169c6;
+  background: rgb(49 105 198 / 0.25);
+  pointer-events: none;
+}

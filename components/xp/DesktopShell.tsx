@@ -63,6 +63,7 @@ export default function DesktopShell() {
   if (!menu) return null;
 
   const items: { label: string; run: () => void; sep?: boolean }[] = [
+    { label: "Organizar íconos", run: () => sendCommand("arrange-icons") },
     { label: "Actualizar", run: () => router.refresh() },
     {
       label: "Mostrar bienvenida",
