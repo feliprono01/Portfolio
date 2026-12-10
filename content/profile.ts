@@ -30,7 +30,7 @@ export const PROFILE = {
 
 export const LINKS = {
   github: { label: "GitHub", value: "feliprono01", href: "https://github.com/feliprono01" },
-  linkedin: { label: "LinkedIn", value: "felipe-prono", href: "https://www.linkedin.com/in/felipe-prono" },
+  linkedin: { label: "LinkedIn", value: "felipe-prono-5b0886173", href: "https://www.linkedin.com/in/felipe-prono-5b0886173" },
   email: { label: "Email", value: "felipeprono@gmail.com", href: "mailto:felipeprono@gmail.com" },
   cv: { label: "Currículum (PDF)", value: "CV_Felipe_Prono.pdf", href: "/CV_Felipe_Prono.pdf" },
 } as const;
