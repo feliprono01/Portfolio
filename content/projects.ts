@@ -1,69 +1,107 @@
-export type ProjectCategory = "Todas" | "Frontend" | "Backend" | "FullStack";
-
 export interface Project {
-  title: string;
-  category: ProjectCategory;
-  description: string;
-  badges: string[];
-  tags: string[];
-  repo: string | null;
-  demo: string | null;
-  featured: boolean;
+  slug: string;
+  name: string;
+  subtitle: string;
+  kind: string;
+  year: string | null;
+  context: string;
+  bullets: string[];
+  stack: string[];
+  demo?: string;
+  featured?: boolean;
+  metrics?: { value: string; label: string }[];
 }
-
-export const PROJECT_CATEGORIES: ProjectCategory[] = ["Todas", "Frontend", "Backend", "FullStack"];
 
 export const PROJECTS: Project[] = [
   {
-    title: "Sistema de Almuerzo para Empresas",
-    category: "FullStack",
-    description:
-      "Sistema integral para la gestión de almuerzos corporativos. Plataforma web y aplicación mobile consumiendo la misma API REST, permitiendo a empleados realizar pedidos y a administradores gestionar menús y reportes.",
-    badges: ["CLIENT/UI", "REST API", "MOBILE"],
-    tags: ["HTML", "CSS", "JavaScript", "Spring Boot", "React Native", "Expo Go"],
-    repo: null,
-    demo: null,
+    slug: "asistiapp",
+    name: "AsistíAPP",
+    subtitle: "Venta de entradas con QR y control de ingreso",
+    kind: "Plataforma web",
+    year: "2026",
+    context: "Trabajo final de la carrera · equipo de 4",
+    demo: "https://asistiapp-demo.vercel.app",
     featured: true,
+    bullets: [
+      "Cinco perfiles (comprador sin cuenta, organizador, staff de escáner, vendedor en puerta y administrador), JWT y control de permisos por rol y por dueño del recurso.",
+      "Cobro con Mercado Pago (Checkout Pro y OAuth por organizador): webhooks con firma, verificación contra la API, idempotencia, reconciliación y reembolsos.",
+      "Control de concurrencia para no sobrevender cupo y para que cada QR sirva una sola vez; auditoría de acciones, métricas y exportación a Excel.",
+      "Integración continua con GitHub Actions; demo online en Vercel, Render (Docker) y Neon.",
+    ],
+    metrics: [
+      { value: "616", label: "pruebas de backend" },
+      { value: "449", label: "pruebas de frontend" },
+      { value: "4", label: "end-to-end (Playwright)" },
+      { value: "5", label: "perfiles de usuario" },
+    ],
+    stack: ["Java 17", "Spring Boot 3", "Spring Security", "JPA", "PostgreSQL", "React 19", "TypeScript", "Vite", "Tailwind", "Mercado Pago", "Cloudinary", "SMTP", "GitHub Actions", "Playwright", "Docker"],
   },
   {
-    title: "Historias Clínicas — Psiquiatría",
-    category: "FullStack",
-    description:
-      "Sistema para almacenar y gestionar pacientes del área psiquiátrica junto con su evolución clínica. Implementación de seguridad robusta para protección de datos sensibles de salud mental.",
-    badges: ["CLIENT/UI", "REST API", "AUTH"],
-    tags: ["React", "Tailwind CSS", "Spring Boot", "Spring Security", "MySQL"],
-    repo: null,
-    demo: null,
-    featured: true,
+    slug: "psiclinica",
+    name: "PsiClínica",
+    subtitle: "Historias clínicas psiquiátricas",
+    kind: "Sistema de gestión",
+    year: "2026",
+    context: "Proyecto propio · desplegado en servidor con Docker Compose y HTTPS",
+    bullets: [
+      "Gestión de pacientes, consultas y evolución del tratamiento, con roles de profesional y administrador.",
+      "Datos clínicos cifrados en la base (AES-256-GCM) y auditoría de cambios con cadena de hashes verificable; registro de accesos de lectura.",
+      "Consentimiento informado y exportación de la historia clínica a PDF según las leyes 25.326 y 26.529; copias de seguridad programadas.",
+    ],
+    stack: ["Java 17", "Spring Boot", "Spring Security", "JWT", "MySQL", "React", "Vite", "Docker"],
   },
   {
-    title: "RDAM",
-    category: "FullStack",
-    description:
-      "Sistema RDAM para el Poder Judicial de la provincia de Santa Fe. Permite la solicitud de certificados por parte de los ciudadanos y la carga de los mismos por parte de los operadores. Arquitectura fullstack con autenticación, roles y deploy containerizado.",
-    badges: ["CLIENT/UI", "REST API", "AUTH"],
-    tags: ["React", "Tailwind CSS", "Spring Boot", "Spring Security", "MySQL", "Docker"],
-    repo: null,
-    demo: null,
-    featured: true,
+    slug: "rdam",
+    name: "Sistema RDAM",
+    subtitle: "Certificados digitales (i2t)",
+    kind: "Plataforma web",
+    year: null,
+    context: "Proyecto para i2t",
+    bullets: [
+      "Emisión de certificados con autenticación por email, pasarela de pagos, roles de administrador y operador, y panel de gestión.",
+      "Despliegue containerizado con Docker.",
+    ],
+    stack: ["React", "Tailwind", "Spring Boot", "MySQL", "Docker"],
   },
   {
-    title: "Portfolio Personal",
-    category: "Frontend",
-    description:
-      "Portfolio profesional para mostrar capacidades, experiencia y proyectos. Diseño moderno con animaciones, modo oscuro y rendimiento optimizado.",
-    badges: ["CLIENT/UI", "SSG"],
-    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "TypeScript"],
-    repo: null,
-    demo: null,
-    featured: true,
+    slug: "dooreats",
+    name: "Dooreats",
+    subtitle: "Pedidos de almuerzos corporativos",
+    kind: "Web + mobile",
+    year: null,
+    context: "Proyecto Integrador · equipo de 4",
+    bullets: [
+      "Una sola API REST con autenticación JWT, consumida por una app web y una app mobile, para gestionar los pedidos de almuerzo de una empresa.",
+    ],
+    stack: ["Spring Boot", "Spring Security", "JWT", "MySQL", "React Native", "HTML/CSS/JS"],
+  },
+  {
+    slug: "asistente-rag",
+    name: "Asistente con RAG",
+    subtitle: "Concesionaria de autos",
+    kind: "IA aplicada",
+    year: "2026",
+    context: "Proyecto académico · Desarrollo con IA",
+    bullets: [
+      "Responde sobre financiación, garantía y catálogo a partir de documentos propios: troceado, embeddings, búsqueda vectorial con umbral calibrado y respuesta con un modelo de lenguaje.",
+    ],
+    stack: ["Node.js", "PostgreSQL + pgvector", "Ollama (bge-m3)", "Google Gemini", "Docker"],
+  },
+  {
+    slug: "agenda-whatsapp",
+    name: "Agenda médica",
+    subtitle: "Recordatorios por WhatsApp",
+    kind: "Web + mobile",
+    year: "2026",
+    context: "Proyecto propio",
+    bullets: [
+      "Turnos con estados, roles y recordatorios automáticos por la API de WhatsApp de Meta; app mobile y web.",
+    ],
+    stack: ["Spring Boot", "MySQL", "JWT", "React Native", "Expo", "WhatsApp (Meta)"],
   },
 ];
 
-export const BADGE_ACCENT: Record<string, "primary" | "secondary"> = {
-  "CLIENT/UI": "secondary",
-  "REST API": "secondary",
-  MOBILE: "primary",
-  AUTH: "primary",
-  SSG: "secondary",
-};
+export const OTHER_PROJECTS =
+  "Clínica Virtual: gestión de turnos con cuatro roles (Angular 21 + Node.js/Express + MySQL), proyecto académico en equipo.";
+
+export const TOTAL_TESTS = 616 + 449 + 4;

@@ -1,148 +1,67 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Chakra_Petch,
-  Inter,
-  JetBrains_Mono,
-  Orbitron,
-  Press_Start_2P,
-  VT323,
-} from "next/font/google";
 import "./globals.css";
-import MotionProvider from "@/providers/MotionProvider";
-import StoreHydrator from "@/providers/StoreHydrator";
-import CrtOverlay from "@/components/fx/CrtOverlay";
-import PixelCursor from "@/components/fx/PixelCursor";
-import BootScreen from "@/components/fx/BootScreen";
-import AchievementToast from "@/components/fx/AchievementToast";
-import ClickSfx from "@/components/fx/ClickSfx";
-import ScreenTransition from "@/components/fx/ScreenTransition";
-import TerminalLauncher from "@/components/terminal/TerminalLauncher";
-import BackgroundMusic from "@/components/fx/BackgroundMusic";
-import SpeedrunTimer from "@/components/fx/SpeedrunTimer";
-import { DEFAULT_SKIN, SKIN_IDS } from "@/lib/skins";
-import { STORE_KEY } from "@/lib/store";
+import Wallpaper from "@/components/xp/Wallpaper";
+import Taskbar from "@/components/xp/Taskbar";
+import DesktopIcons from "@/components/xp/DesktopIcons";
+import LoginScreen from "@/components/xp/LoginScreen";
 
-// ─── Fonts ────────────────────────────────────────────────────────────────────
-// Only the default skin's display font is preloaded; the rest load on demand.
-const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323", display: "swap" });
-const pressStart = Press_Start_2P({ subsets: ["latin"], weight: "400", variable: "--font-press-start", display: "swap", preload: false });
-const chakraPetch = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap", preload: false });
-const orbitron = Orbitron({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-orbitron", display: "swap", preload: false });
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-inter", display: "swap", preload: false });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains", display: "swap" });
+// Decide before first paint whether the welcome screen shows, so it never flashes.
+const loginScript = `try{if(sessionStorage.getItem("pronoxp:logged-in")!=="1")document.documentElement.dataset.login="pending"}catch(e){}try{var w=localStorage.getItem("pronoxp:wallpaper");if(w==="bridge")document.documentElement.dataset.wallpaper=w}catch(e){}`;
 
-const fontVariables = [vt323, pressStart, chakraPetch, orbitron, inter, jetbrainsMono].map((f) => f.variable).join(" ");
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://felipeprono.vercel.app";
+const DESCRIPTION =
+  "Felipe Prono, Técnico Superior en Desarrollo de Software. Desarrollador full stack con Java/Spring Boot y React/TypeScript: APIs, seguridad, pagos, pruebas automatizadas y despliegue.";
 
-// ─── Skin init (runs before first paint; also honors ?skin=<id>) ─────────────
-const skinInitScript = `
-(function () {
-  var ids = ${JSON.stringify(SKIN_IDS)};
-  var def = ${JSON.stringify(DEFAULT_SKIN)};
-  var key = ${JSON.stringify(STORE_KEY)};
-  var root = document.documentElement;
-  try {
-    var raw = localStorage.getItem(key);
-    var data = raw ? JSON.parse(raw) : null;
-    var skin = data && data.state && data.state.skin;
-    var q = new URLSearchParams(location.search).get("skin");
-    if (q && ids.indexOf(q) > -1) {
-      skin = q;
-      data = data || { state: {}, version: 0 };
-      data.state = data.state || {};
-      data.state.skin = q;
-      localStorage.setItem(key, JSON.stringify(data));
-    }
-    root.setAttribute("data-skin", ids.indexOf(skin) > -1 ? skin : def);
-  } catch (e) {
-    root.setAttribute("data-skin", def);
-  }
-})();
-`;
-
-// ─── Metadata ─────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://felipeprono.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Felipe Prono — Desarrollador de Software",
+    default: "Felipe Prono — Desarrollador Full Stack (Java · React)",
     template: "%s | Felipe Prono",
   },
-  description:
-    "Portfolio profesional de Felipe Prono. Desarrollador de Software con visión en innovación tecnológica, integrando IA en la arquitectura de aplicaciones.",
-  keywords: [
-    "portfolio",
-    "desarrollador",
-    "software",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "IA",
-    "inteligencia artificial",
-  ],
+  description: DESCRIPTION,
+  keywords: ["Felipe Prono", "desarrollador full stack", "Java", "Spring Boot", "React", "TypeScript", "Santa Fe", "Argentina", "portfolio"],
   authors: [{ name: "Felipe Prono" }],
   creator: "Felipe Prono",
   openGraph: {
     type: "website",
     locale: "es_AR",
-    title: "Felipe Prono — Desarrollador de Software",
-    description:
-      "Portfolio profesional. Desarrollador de Software especializado en innovación tecnológica e IA.",
-    siteName: "Felipe Prono Portfolio",
+    siteName: "Felipe Prono",
+    title: "Felipe Prono — Desarrollador Full Stack (Java · React)",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Felipe Prono — Desarrollador de Software",
-    description:
-      "Portfolio profesional. Desarrollador de Software especializado en innovación tecnológica e IA.",
-    creator: "@feliprono",
+    title: "Felipe Prono — Desarrollador Full Stack (Java · React)",
+    description: DESCRIPTION,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0f0a",
+  themeColor: "#245edb",
   width: "device-width",
   initialScale: 1,
 };
 
-// ─── Root Layout ──────────────────────────────────────────────────────────────
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es"
-      className={fontVariables}
-      data-skin={DEFAULT_SKIN}
-      data-crt="on"
-      suppressHydrationWarning
-    >
+    <html lang="es" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: skinInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: loginScript }} />
       </head>
-      <body className="bg-bg-primary text-text-primary font-sans antialiased">
-        <StoreHydrator />
-        <MotionProvider>{children}</MotionProvider>
-        <CrtOverlay />
-        <PixelCursor />
-        <BootScreen />
-        <AchievementToast />
-        <ClickSfx />
-        <ScreenTransition />
-        <TerminalLauncher />
-        <BackgroundMusic />
-        <SpeedrunTimer />
+      <body>
+        <a href="#contenido" className="skip-link">
+          Saltar al contenido
+        </a>
+        <Wallpaper />
+        <div className="desktop">
+          <div className="fixed left-5 top-5 hidden lg:block">
+            <DesktopIcons layout="column" />
+          </div>
+          <div className="lg:pl-[112px]">{children}</div>
+        </div>
+        <Taskbar />
+        <LoginScreen />
       </body>
     </html>
   );

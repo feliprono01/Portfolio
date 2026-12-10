@@ -1,13 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
+  async redirects() {
+    // Routes from the previous version of the site, kept alive for old links.
+    return [
+      { source: "/experiencia", destination: "/proyectos", permanent: true },
+      { source: "/certificaciones", destination: "/formacion", permanent: true },
+    ];
   },
 };
 
