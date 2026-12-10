@@ -4,6 +4,7 @@ import TitleBar from "./TitleBar";
 import TaskPane from "./TaskPane";
 import MenuBar from "./MenuBar";
 import AddressBar from "./AddressBar";
+import WindowFrame from "./WindowFrame";
 import { getAdjacent, getSection, type SectionId } from "@/content/sections";
 
 interface Props {
@@ -20,8 +21,8 @@ export default function Window({ section, details, status, children }: Props) {
   const { prev, next } = getAdjacent(section);
 
   return (
-    <div className="xp-window xp-window--fit mx-auto max-w-[1120px] max-md:rounded-none max-md:border-x-0">
-      <TitleBar icon={s.icon} title={`${s.label} — Felipe Prono`} />
+    <WindowFrame winKey={section} className="xp-window xp-window--fit mx-auto max-w-[1120px] max-md:rounded-none max-md:border-x-0">
+      <TitleBar icon={s.icon} title={`${s.label} — Felipe Prono`} winKey={section} />
       <MenuBar />
 
       <nav className="xp-toolbar" aria-label="Navegación entre secciones">
@@ -52,7 +53,7 @@ export default function Window({ section, details, status, children }: Props) {
           </span>
         ))}
       </div>
-    </div>
+    </WindowFrame>
   );
 }
 

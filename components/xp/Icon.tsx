@@ -6,9 +6,46 @@
 export type IconName =
   | "user" | "folder" | "tools" | "cap" | "mail" | "pdf" | "github" | "linkedin"
   | "back" | "forward" | "up" | "check" | "error" | "send" | "server" | "monitor"
-  | "database" | "plug" | "spark" | "clipboard" | "doc" | "desktop" | "info" | "globe" | "brace" | "image";
+  | "database" | "plug" | "spark" | "clipboard" | "doc" | "desktop" | "info" | "globe" | "brace" | "image"
+  | "logoff" | "power" | "volume" | "volume-mute" | "restart";
 
 const paths: Record<IconName, JSX.Element> = {
+  logoff: (
+    <>
+      <rect x="3" y="3" width="26" height="26" rx="4" fill="#f0a830" stroke="#a5680c" />
+      <path d="M13 9h-4v14h4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M14 16h11M21 12l4 4-4 4" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  power: (
+    <>
+      <rect x="3" y="3" width="26" height="26" rx="4" fill="#d8392b" stroke="#8f1d14" />
+      <path d="M11.5 10.5a8 8 0 1 0 9 0" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M16 7v9" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M5 5h22v6c-7-3-15-3-22 0z" fill="#fff" opacity=".22" />
+    </>
+  ),
+  restart: (
+    <>
+      <rect x="3" y="3" width="26" height="26" rx="4" fill="#3fa63a" stroke="#22701e" />
+      <path d="M22.5 12.5a7.5 7.5 0 1 0 1 6" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M23.5 7v6h-6" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 5h22v6c-7-3-15-3-22 0z" fill="#fff" opacity=".22" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M5 12h5l7-6v20l-7-6H5z" fill="#e8e8e8" stroke="#4d5a6e" strokeLinejoin="round" />
+      <path d="M21 11a7 7 0 0 1 0 10M24.5 7.5a12 12 0 0 1 0 17" fill="none" stroke="#e8e8e8" strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+  "volume-mute": (
+    <>
+      <path d="M5 12h5l7-6v20l-7-6H5z" fill="#e8e8e8" stroke="#4d5a6e" strokeLinejoin="round" />
+      <circle cx="24" cy="16" r="5.5" fill="#d8392b" stroke="#fff" />
+      <path d="M21.5 13.5l5 5M26.5 13.5l-5 5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
   user: (
     <>
       <rect x="3" y="3" width="26" height="26" rx="4" fill="#3a7bd5" stroke="#1d4f9c" />

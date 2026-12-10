@@ -51,9 +51,9 @@ export default function TaskPane({
               </a>
             </li>
             <li>
-              <a className="xp-pane-link" href={LINKS.cv.href} download>
+              <Link className="xp-pane-link" href="/cv">
                 <Icon name="pdf" size={20} /> Currículum (PDF)
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/xp/Icon";
 import DesktopIcons from "@/components/xp/DesktopIcons";
 import TitleBar from "@/components/xp/TitleBar";
+import WindowFrame from "@/components/xp/WindowFrame";
 import { SECTIONS } from "@/content/sections";
 import { LINKS, PROFILE } from "@/content/profile";
 import { PROJECTS, TOTAL_TESTS } from "@/content/projects";
@@ -16,8 +17,8 @@ export default function DesktopPage() {
       </div>
 
       {/* Welcome window */}
-      <div className="xp-window max-md:mt-4 max-md:rounded-none max-md:border-x-0 md:mt-6 md:max-h-[calc(100dvh-var(--taskbar-h)-96px)] lg:mt-10">
-        <TitleBar icon="user" title="Bienvenido — Felipe Prono" />
+      <WindowFrame winKey="welcome" className="xp-window max-md:mt-4 max-md:rounded-none max-md:border-x-0 md:mt-6 md:max-h-[calc(100dvh-var(--taskbar-h)-96px)] lg:mt-10">
+        <TitleBar icon="user" title="Bienvenido — Felipe Prono" winKey="welcome" />
         <main id="contenido" tabIndex={-1} className="bg-white md:overflow-y-auto">
           <section className="flex items-center gap-6 px-8 py-8 max-sm:flex-col max-sm:items-start max-sm:px-4 max-sm:py-6" style={{ background: "linear-gradient(180deg,#5a7edc 0%,#3a63c9 100%)" }}>
             <span className="avatar h-24 w-24 text-4xl">{PROFILE.initials}</span>
@@ -40,10 +41,10 @@ export default function DesktopPage() {
                   <Icon name="folder" size={20} />
                   Ver proyectos
                 </Link>
-                <a href={LINKS.cv.href} download className="xp-btn">
+                <Link href="/cv" className="xp-btn">
                   <Icon name="pdf" size={20} />
-                  Descargar CV
-                </a>
+                  Ver CV
+                </Link>
                 <Link href="/contacto" className="xp-btn">
                   <Icon name="mail" size={20} />
                   Contacto
@@ -89,7 +90,7 @@ export default function DesktopPage() {
             </ul>
           </div>
         </main>
-      </div>
+      </WindowFrame>
     </div>
   );
 }

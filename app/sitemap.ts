@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, priority: 1 },
     ...SECTIONS.map((s) => ({ url: `${SITE_URL}${s.path}`, priority: 0.8 })),
+    { url: `${SITE_URL}/cv`, priority: 0.6 },
   ];
 }

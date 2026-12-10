@@ -4,9 +4,10 @@ import Wallpaper from "@/components/xp/Wallpaper";
 import Taskbar from "@/components/xp/Taskbar";
 import DesktopIcons from "@/components/xp/DesktopIcons";
 import LoginScreen from "@/components/xp/LoginScreen";
+import DesktopShell from "@/components/xp/DesktopShell";
 
 // Decide before first paint whether the welcome screen shows, so it never flashes.
-const loginScript = `try{if(sessionStorage.getItem("pronoxp:logged-in")!=="1")document.documentElement.dataset.login="pending"}catch(e){}try{var w=localStorage.getItem("pronoxp:wallpaper");if(w==="bridge")document.documentElement.dataset.wallpaper=w}catch(e){}`;
+const loginScript = `try{if(sessionStorage.getItem("pronoxp:logged-in")!=="1")document.documentElement.dataset.login="pending"}catch(e){}try{if(sessionStorage.getItem("pronoxp:welcome-closed")==="1")document.documentElement.dataset.welcome="closed"}catch(e){}try{var w=localStorage.getItem("pronoxp:wallpaper");if(w==="bridge")document.documentElement.dataset.wallpaper=w}catch(e){}`;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://felipeprono.vercel.app";
 const DESCRIPTION =
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="lg:pl-[112px]">{children}</div>
         </div>
         <Taskbar />
+        <DesktopShell />
         <LoginScreen />
       </body>
     </html>
